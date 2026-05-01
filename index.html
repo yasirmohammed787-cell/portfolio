@@ -1,0 +1,949 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mohammed Yasir - Portfolio</title>
+        <link rel="icon" href="favicon.ico" type="image/x-icon" />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Arial", sans-serif;
+        background: linear-gradient(135deg, #0c0c0c 0%, #1a1a1a 100%);
+        color: #e0e0e0;
+        line-height: 1.6;
+        overflow-x: hidden;
+      }
+
+      /* Header */
+      header {
+        position: fixed;
+        top: 0;
+        width: 100%;
+        background: rgba(20, 20, 20, 0.95);
+        backdrop-filter: blur(10px);
+        z-index: 1000;
+        padding: 1rem 0;
+        transition: all 0.3s ease;
+      }
+
+      nav {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 2rem;
+      }
+
+      .logo {
+        font-size: 1.5rem;
+        font-weight: bold;
+        color: #00d4ff;
+        text-decoration: none;
+      }
+
+      .nav-links {
+        display: flex;
+        list-style: none;
+        gap: 2rem;
+      }
+
+      .nav-links a {
+        color: #e0e0e0;
+        text-decoration: none;
+        transition: color 0.3s ease;
+        position: relative;
+      }
+
+      .nav-links a:hover {
+        color: #00d4ff;
+      }
+
+      .nav-links a::after {
+        content: "";
+        position: absolute;
+        bottom: -5px;
+        left: 0;
+        width: 0;
+        height: 2px;
+        background: #00d4ff;
+        transition: width 0.3s ease;
+      }
+
+      .nav-links a:hover::after {
+        width: 100%;
+      }
+
+      /* Banner Section */
+      .banner {
+        height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .banner::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="2" fill="%2300d4ff" opacity="0.1"/></svg>');
+        animation: float 20s infinite linear;
+      }
+
+      @keyframes float {
+        0% {
+          transform: translateY(0px) rotate(0deg);
+        }
+        100% {
+          transform: translateY(-100px) rotate(360deg);
+        }
+      }
+
+      .banner-content {
+        z-index: 2;
+        position: relative;
+      }
+
+      .banner h1 {
+        font-size: 4rem;
+        margin-bottom: 1rem;
+        background: linear-gradient(135deg, #00d4ff, #0099cc);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        animation: glow 2s ease-in-out infinite alternate;
+      }
+
+      @keyframes glow {
+        from {
+          text-shadow: 0 0 20px #00d4ff;
+        }
+        to {
+          text-shadow: 0 0 30px #00d4ff, 0 0 40px #00d4ff;
+        }
+      }
+
+      .banner p {
+        font-size: 1.2rem;
+        color: #b0b0b0;
+        margin-bottom: 2rem;
+      }
+
+      .cta-button {
+        background: linear-gradient(135deg, #00d4ff, #0099cc);
+        color: white;
+        padding: 1rem 2rem;
+        border: none;
+        border-radius: 50px;
+        font-size: 1.1rem;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        text-decoration: none;
+        display: inline-block;
+      }
+
+      .cta-button:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 20px rgba(0, 212, 255, 0.3);
+      }
+
+      /* Section Styles */
+      .section {
+        padding: 5rem 0;
+        max-width: 1200px;
+        margin: 0 auto;
+        padding-left: 2rem;
+        padding-right: 2rem;
+      }
+
+      .section h2 {
+        font-size: 2.5rem;
+        margin-bottom: 3rem;
+        text-align: center;
+        color: #00d4ff;
+      }
+
+      /* Skills Section */
+      .skills-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 2rem;
+        margin-top: 2rem;
+      }
+
+      .skill-card {
+        background: rgba(255, 255, 255, 0.05);
+        padding: 2rem;
+        border-radius: 15px;
+        border: 1px solid rgba(0, 212, 255, 0.2);
+        transition: all 0.3s ease;
+        backdrop-filter: blur(10px);
+      }
+
+      .skill-card:hover {
+        transform: translateY(-5px);
+        border-color: #00d4ff;
+        box-shadow: 0 10px 30px rgba(0, 212, 255, 0.2);
+      }
+
+      .skill-card h3 {
+        color: #00d4ff;
+        margin-bottom: 1rem;
+      }
+
+      .skill-bar {
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 10px;
+        height: 10px;
+        margin: 1rem 0;
+        overflow: hidden;
+      }
+
+      .skill-progress {
+        height: 100%;
+        background: linear-gradient(90deg, #00d4ff, #0099cc);
+        border-radius: 10px;
+        transition: width 1s ease;
+      }
+
+      /* Work Experience */
+      .timeline {
+        position: relative;
+        margin: 2rem 0;
+      }
+
+      .timeline::before {
+        content: "";
+        position: absolute;
+        left: 50%;
+        top: 0;
+        bottom: 0;
+        width: 2px;
+        background: linear-gradient(to bottom, #00d4ff, #0099cc);
+        transform: translateX(-50%);
+      }
+
+      .timeline-item {
+        position: relative;
+        margin-bottom: 3rem;
+        width: 45%;
+      }
+
+      .timeline-item:nth-child(odd) {
+        left: 0;
+      }
+
+      .timeline-item:nth-child(even) {
+        left: 55%;
+      }
+
+      .timeline-content {
+        background: rgba(255, 255, 255, 0.05);
+        padding: 2rem;
+        border-radius: 15px;
+        border: 1px solid rgba(0, 212, 255, 0.2);
+        backdrop-filter: blur(10px);
+      }
+
+      .timeline-content h3 {
+        color: #00d4ff;
+        margin-bottom: 0.5rem;
+      }
+
+      .timeline-content .company {
+        color: #00d4ff;
+        font-weight: bold;
+        font-size: 1rem;
+        margin-bottom: 0.5rem;
+      }
+
+      .timeline-content .date {
+        color: #888;
+        font-size: 0.9rem;
+        margin-bottom: 1rem;
+      }
+
+      /* Education & Certification */
+      .card-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 2rem;
+        margin-top: 2rem;
+      }
+
+      .card {
+        background: rgba(255, 255, 255, 0.05);
+        padding: 2rem;
+        border-radius: 15px;
+        border: 1px solid rgba(0, 212, 255, 0.2);
+        transition: all 0.3s ease;
+        backdrop-filter: blur(10px);
+      }
+
+      .card:hover {
+        transform: translateY(-5px);
+        border-color: #00d4ff;
+        box-shadow: 0 10px 30px rgba(0, 212, 255, 0.2);
+      }
+
+      .card h3 {
+        color: #00d4ff;
+        margin-bottom: 1rem;
+      }
+
+      .card .institution {
+        color: #888;
+        font-size: 0.9rem;
+      }
+
+      /* Project Cards */
+      .project-card {
+        position: relative;
+        overflow: hidden;
+      }
+
+      .tech-stack {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        margin: 1rem 0;
+      }
+
+      .tech-tag {
+        background: rgba(0, 212, 255, 0.2);
+        color: #00d4ff;
+        padding: 0.3rem 0.8rem;
+        border-radius: 20px;
+        font-size: 0.8rem;
+        border: 1px solid rgba(0, 212, 255, 0.3);
+      }
+
+      .project-link {
+        color: #00d4ff;
+        text-decoration: none;
+        font-weight: bold;
+        display: inline-block;
+        margin-top: 1rem;
+        padding: 0.5rem 1rem;
+        border: 2px solid #00d4ff;
+        border-radius: 25px;
+        transition: all 0.3s ease;
+      }
+
+      .project-link:hover {
+        background: #00d4ff;
+        color: white;
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(0, 212, 255, 0.3);
+      }
+
+      /* Let's Connect */
+      .connect {
+        background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+        text-align: center;
+        padding: 5rem 0;
+      }
+
+      .social-links {
+        display: flex;
+        justify-content: center;
+        gap: 2rem;
+        margin-top: 2rem;
+      }
+
+      .social-link {
+        width: 60px;
+        height: 60px;
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #00d4ff;
+        text-decoration: none;
+        font-size: 1.5rem;
+        transition: all 0.3s ease;
+        border: 2px solid rgba(0, 212, 255, 0.2);
+      }
+
+      .social-link:hover {
+        background: #00d4ff;
+        color: white;
+        transform: translateY(-5px);
+        box-shadow: 0 10px 20px rgba(0, 212, 255, 0.3);
+      }
+
+      /* Mobile Responsive */
+      @media (max-width: 768px) {
+        .nav-links {
+          display: none;
+        }
+
+        .banner h1 {
+          font-size: 2.5rem;
+        }
+
+        .timeline::before {
+          left: 20px;
+        }
+
+        .timeline-item {
+          width: calc(100% - 60px);
+          left: 60px !important;
+        }
+
+        .social-links {
+          flex-wrap: wrap;
+        }
+      }
+
+      /* Animations */
+      .fade-in {
+        opacity: 0;
+        transform: translateY(30px);
+        transition: all 0.6s ease;
+      }
+
+      .fade-in.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .typing {
+        overflow: hidden;
+        border-right: 3px solid #00d4ff;
+        white-space: nowrap;
+        animation: typing 3s steps(40, end), blink-caret 0.75s step-end infinite;
+      }
+
+      @keyframes typing {
+        from {
+          width: 0;
+        }
+        to {
+          width: 100%;
+        }
+      }
+
+      @keyframes blink-caret {
+        from,
+        to {
+          border-color: transparent;
+        }
+        50% {
+          border-color: #00d4ff;
+        }
+      }
+
+      .banner-summary {
+        color: #b0eaff;
+        margin: 0 auto 1.5rem auto;
+        font-size: 1.15rem;
+        max-width: 600px;
+        text-align: center;
+        display: block;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Header -->
+    <header>
+      <nav>
+        <a href="#" class="logo">Mohammed Yasir</a>
+        <ul class="nav-links">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#education">Education</a></li>
+          <li><a href="#certifications">Certifications</a></li>
+          <li><a href="#connect">Connect</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <!-- Banner Section -->
+    <section id="home" class="banner">
+      <div class="banner-content">
+        <h1>Mohammed Yasir</h1>
+        <p class="typing">
+          Senior Data Engineer | Data Lakehouse & Databricks | AWS Azure GCP
+        </p>
+        <p class="banner-summary">
+          Results-driven Senior Data Engineer with 10+ years of experience building scalable data lakehouse platforms, 
+          real-time pipelines, and cloud-native ecosystems across AWS, Azure, and GCP. Expert in Spark, Kafka, Airflow, 
+          dbt, Snowflake, and Databricks, with a proven track record of optimizing performance, reducing costs, and 
+          delivering reliable ETL/ELT solutions. Skilled in DataOps, CI/CD, governance, and compliance, with strong 
+          leadership in driving cross-functional teams and production-ready data solutions.
+        </p>
+        <a href="#connect" class="cta-button">Let's Connect</a>
+      </div>
+    </section>
+
+    <!-- Projects Section -->
+<section id="projects" class="section">
+  <h2 class="fade-in">Featured Projects</h2>
+  <div class="card-grid">
+
+    <!-- Enterprise AI Knowledge Assistant -->
+    <div class="card fade-in project-card">
+      <h3>Enterprise AI Knowledge Assistant (RAG | LLM)</h3>
+      <p>
+        Built a Retrieval-Augmented Generation (RAG) system using LLMs and vector databases
+        to enable intelligent enterprise document search. Indexed 100K+ documents,
+        improving search relevance by 60% and reducing manual queries by 40%.
+        Delivered real-time contextual responses via APIs and integrations with Slack and web apps.
+      </p>
+      <div class="tech-stack">
+        <span class="tech-tag">OpenAI / LLaMA</span>
+        <span class="tech-tag">LangChain</span>
+        <span class="tech-tag">Pinecone / FAISS</span>
+        <span class="tech-tag">Python</span>
+        <span class="tech-tag">RAG</span>
+      </div>
+    </div>
+
+    <!-- Real-Time Streaming Pipeline -->
+    <div class="card fade-in project-card">
+      <h3>Real-Time Data Pipeline & Streaming Analytics</h3>
+      <p>
+        Developed a high-throughput streaming platform using Kafka and Spark Structured Streaming,
+        processing millions of events per minute. Reduced data latency from hours to seconds
+        and enabled real-time dashboards with 99.9% pipeline reliability through monitoring and alerting.
+      </p>
+      <div class="tech-stack">
+        <span class="tech-tag">Apache Kafka</span>
+        <span class="tech-tag">Spark Streaming</span>
+        <span class="tech-tag">AWS / GCP</span>
+        <span class="tech-tag">Real-Time Analytics</span>
+        <span class="tech-tag">Monitoring</span>
+      </div>
+    </div>
+
+    <!-- Lakehouse Modernization -->
+    <div class="card fade-in project-card">
+      <h3>Cloud Data Lakehouse Modernization</h3>
+      <p>
+        Designed and implemented a modern lakehouse architecture using Databricks,
+        Delta Lake, and Snowflake. Migrated on-prem systems to cloud, reducing
+        operational overhead by 30% and enabling scalable ETL/ELT pipelines and self-service analytics.
+      </p>
+      <div class="tech-stack">
+        <span class="tech-tag">Databricks</span>
+        <span class="tech-tag">Delta Lake</span>
+        <span class="tech-tag">Snowflake</span>
+        <span class="tech-tag">dbt</span>
+        <span class="tech-tag">Airflow</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- Skills Section -->
+<section id="skills" class="section">
+  <h2 class="fade-in">Skills</h2>
+  <div class="skills-grid">
+
+    <div class="skill-card fade-in">
+      <h3>Data Architecture</h3>
+      <p>
+        Data Lakehouse, Medallion Architecture (Bronze/Silver/Gold), Data Warehouse,
+        Data Lake, Data Mart, Dimensional Modeling, Data Vault, Star Schema,
+        ETL/ELT, Reverse ETL, Event-Driven Architecture
+      </p>
+      <div class="skill-bar"><div class="skill-progress" data-width="95"></div></div>
+    </div>
+
+    <div class="skill-card fade-in">
+      <h3>Cloud Platforms</h3>
+      <p>
+        <strong>AWS:</strong> S3, Redshift, Glue, Lambda, EMR, Kinesis, IAM<br>
+        <strong>Azure:</strong> Data Factory, Synapse, ADLS Gen2, Databricks, Event Hubs<br>
+        <strong>GCP:</strong> BigQuery, Dataflow, Cloud Storage, Composer, Pub/Sub
+      </p>
+      <div class="skill-bar"><div class="skill-progress" data-width="92"></div></div>
+    </div>
+
+    <div class="skill-card fade-in">
+      <h3>Big Data & Processing</h3>
+      <p>
+        Apache Spark (PySpark, SQL, Streaming), Kafka, Flink, Hadoop, Hive,
+        Delta Lake, Apache Iceberg, Presto, Trino
+      </p>
+      <div class="skill-bar"><div class="skill-progress" data-width="94"></div></div>
+    </div>
+
+    <div class="skill-card fade-in">
+      <h3>ETL / Orchestration</h3>
+      <p>
+        Apache Airflow, dbt, Fivetran, Azure Data Factory, Informatica,
+        Talend, SSIS, Matillion
+      </p>
+      <div class="skill-bar"><div class="skill-progress" data-width="93"></div></div>
+    </div>
+
+    <div class="skill-card fade-in">
+      <h3>Databases & Storage</h3>
+      <p>
+        Snowflake, Databricks Delta Lake, PostgreSQL, MySQL,
+        SQL Server, Oracle, Cassandra
+      </p>
+      <div class="skill-bar"><div class="skill-progress" data-width="91"></div></div>
+    </div>
+
+    <div class="skill-card fade-in">
+      <h3>Programming</h3>
+      <p>
+        Python (PySpark, Pandas, NumPy), SQL, Scala,
+        Bash/Shell, REST APIs, YAML, JSON
+      </p>
+      <div class="skill-bar"><div class="skill-progress" data-width="95"></div></div>
+    </div>
+
+    <div class="skill-card fade-in">
+      <h3>DevOps & CI/CD</h3>
+      <p>
+        Terraform, Docker, Kubernetes, GitHub Actions,
+        Jenkins, Azure DevOps, CI/CD Pipelines
+      </p>
+      <div class="skill-bar"><div class="skill-progress" data-width="90"></div></div>
+    </div>
+
+    <div class="skill-card fade-in">
+      <h3>Data Governance & Quality</h3>
+      <p>
+        Great Expectations, Monte Carlo, Data Lineage, Data Catalog,
+        RBAC, IAM, SOC 2, HIPAA, GDPR
+      </p>
+      <div class="skill-bar"><div class="skill-progress" data-width="89"></div></div>
+    </div>
+
+    <div class="skill-card fade-in">
+      <h3>BI & Analytics</h3>
+      <p>
+        Tableau, Power BI, Looker, Amazon QuickSight
+      </p>
+      <div class="skill-bar"><div class="skill-progress" data-width="90"></div></div>
+    </div>
+
+    <div class="skill-card fade-in">
+      <h3>ML / AI Integration</h3>
+      <p>
+        MLflow, Feature Stores, ML Pipeline Orchestration
+      </p>
+      <div class="skill-bar"><div class="skill-progress" data-width="87"></div></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- Work Experience -->
+<section id="experience" class="section">
+  <h2 class="fade-in">Work Experience</h2>
+  <div class="timeline">
+
+    <!-- UHY -->
+    <div class="timeline-item fade-in">
+      <div class="timeline-content">
+        <h3>Senior Data Engineer (Contract)</h3>
+        <div class="company">UHY</div>
+        <div class="date">Jan 2026 – Present</div>
+        <p>• Architected cloud-native lakehouse (Databricks + Delta Lake) supporting multi-domain financial data.</p>
+        <p>• Built end-to-end ELT pipelines (Airflow + dbt) integrating 10+ systems into Snowflake.</p>
+        <p>• Reduced query latency by 40% and saved ~$15K/month via partitioning and query optimization.</p>
+        <p>• Implemented medallion architecture on ADLS Gen2 for scalable, governed data access.</p>
+        <p>• Developed real-time pipelines using Kafka and Event Hubs for audit and analytics use cases.</p>
+        <p>• Enforced governance (SOC 2, HIPAA) with RBAC, lineage, and PII masking.</p>
+        <p>• Automated infrastructure using Terraform and GitHub Actions, reducing release cycles by 50%.</p>
+      </div>
+    </div>
+
+    <!-- Narrator -->
+    <div class="timeline-item fade-in">
+      <div class="timeline-content">
+        <h3>Lead Data Engineer</h3>
+        <div class="company">Narrator</div>
+        <div class="date">Jun 2023 – Nov 2025</div>
+        <p>• Built real-time streaming pipelines (Kafka + Spark) processing 5TB+ daily with sub-second latency.</p>
+        <p>• Implemented Databricks lakehouse, reducing costs by $300K annually and improving reliability by 45%.</p>
+        <p>• Developed scalable ETL/ELT pipelines (Airflow + dbt) across 20+ data sources.</p>
+        <p>• Optimized Snowflake/Spark workloads, reducing latency by 40% and compute costs by 25%.</p>
+        <p>• Built GCP pipelines (BigQuery, Dataflow), improving performance by 35%.</p>
+        <p>• Integrated ML pipelines using MLflow with automated retraining and versioning.</p>
+        <p>• Led DataOps adoption, CI/CD automation, and mentored engineering team.</p>
+      </div>
+    </div>
+
+    <!-- Census -->
+    <div class="timeline-item fade-in">
+      <div class="timeline-content">
+        <h3>Data Architect</h3>
+        <div class="company">Census</div>
+        <div class="date">Sep 2020 – May 2023</div>
+        <p>• Led enterprise data architecture supporting 500M+ daily records across business domains.</p>
+        <p>• Designed cloud warehouse solutions (Snowflake, Redshift) improving scalability and performance.</p>
+        <p>• Migrated on-prem systems to lakehouse (S3 + Spark + Delta), reducing costs by 40%.</p>
+        <p>• Built real-time data integration (Kafka + Spark) and reverse ETL to 30+ SaaS platforms.</p>
+        <p>• Established governance (RBAC, IAM, SOC 2) and reduced data incidents by 65%.</p>
+        <p>• Enabled self-service analytics for 100+ users via standardized data models.</p>
+      </div>
+    </div>
+
+    <!-- Monte Carlo -->
+    <div class="timeline-item fade-in">
+      <div class="timeline-content">
+        <h3>Big Data Engineer</h3>
+        <div class="company">Monte Carlo</div>
+        <div class="date">Feb 2018 – Aug 2020</div>
+        <p>• Built Spark and BigQuery pipelines processing 2TB+ daily data for analytics workloads.</p>
+        <p>• Developed GCP ingestion pipelines (Dataflow, Composer, Cloud Storage).</p>
+        <p>• Reduced query runtime by 50% and saved $80K/month via optimization techniques.</p>
+        <p>• Implemented data validation frameworks ensuring 99%+ data accuracy.</p>
+        <p>• Automated infrastructure with Terraform, reducing setup time to under 2 hours.</p>
+      </div>
+    </div>
+
+    <!-- iRhythm -->
+    <div class="timeline-item fade-in">
+      <div class="timeline-content">
+        <h3>Data Engineer</h3>
+        <div class="company">iRhythm</div>
+        <div class="date">Feb 2016 – Jan 2018</div>
+        <p>• Built ETL pipelines using Python, SQL, and SSIS across enterprise data systems.</p>
+        <p>• Optimized SQL Server warehouse performance by 30% via indexing and partitioning.</p>
+        <p>• Improved data accuracy to 98%+ through validation and transformation frameworks.</p>
+        <p>• Automated legacy ETL processes, reducing manual effort by 40%.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+    <!-- Education -->
+ <section id="education" class="section">
+  <h2 class="fade-in">Education</h2>
+  <div class="card-grid">
+    <div class="card fade-in">
+      <h3>Bachelor of Science:</h3>
+      <p>
+        Gained expertise in programming, algorithms, data structures, database systems, networking, and software engineering with hands-on academic projects.
+      </p>
+    </div>
+  </div>
+</section>
+
+
+
+    <!-- Certifications -->
+<section id="certifications" class="section">
+  <h2 class="fade-in">Certifications</h2>
+  <div class="card-grid">
+
+    <div class="card fade-in">
+      <h3>Databricks Certified Data Engineer Professional</h3>
+      <p class="institution">Databricks</p>
+      <p>
+        Advanced certification demonstrating expertise in building scalable data pipelines, optimizing Spark performance, and implementing Delta Lake and Lakehouse architectures.
+      </p>
+    </div>
+
+    <div class="card fade-in">
+      <h3>Microsoft Certified: Azure Data Engineer Associate (DP-203)</h3>
+      <p class="institution">Microsoft</p>
+      <p>
+        Validated skills in designing and implementing data solutions using Azure services including Azure Data Factory, Databricks, Synapse Analytics, and SQL.
+      </p>
+    </div>
+
+    <div class="card fade-in">
+      <h3>AWS Certified Data Engineer – Associate</h3>
+      <p class="institution">Amazon Web Services</p>
+      <p>
+        Demonstrated ability to build, secure, and manage modern data pipelines on AWS using services such as Glue, Redshift, S3, EMR, and Lambda.
+      </p>
+    </div>
+
+  </div>
+</section>
+
+    <!-- Let's Connect -->
+    <section id="connect" class="connect">
+      <div class="section">
+        <h2 class="fade-in">Let's Connect</h2>
+        <p class="fade-in">
+          Ready to work together? Let's create something amazing!
+        </p>
+        <div class="social-links">
+          <a
+            href="mailto:yasirmohammed787@gmail.com"
+            class="social-link fade-in"
+            title="Email"
+            >📧</a
+          >
+          <a href="tel: (203) 514-7587" class="social-link fade-in" title="Phone"
+            >📱</a
+          >
+          <a href="#" class="social-link fade-in" title="Location">📍</a>
+        </div>
+        <div style="margin-top: 2rem; color: #00d4ff; font-size: 1.1rem">
+          <div>Email: yasirmohammed787@gmail.com</div>
+          <div>Phone:  (203) 514-7587</div>
+          <div>Location: Cleveland, OH 44114</div>
+        </div>
+      </div>
+    </section>
+
+    <script>
+      // Smooth scrolling for navigation links
+      document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+        anchor.addEventListener("click", function (e) {
+          e.preventDefault();
+          document.querySelector(this.getAttribute("href")).scrollIntoView({
+            behavior: "smooth",
+          });
+        });
+      });
+
+      // Fade in animation on scroll
+      const observerOptions = {
+        threshold: 0.1,
+        rootMargin: "0px 0px -50px 0px",
+      };
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+          }
+        });
+      }, observerOptions);
+
+      document.querySelectorAll(".fade-in").forEach((el) => {
+        observer.observe(el);
+      });
+
+      // Skill bar animation
+      const skillObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const progressBar = entry.target.querySelector(".skill-progress");
+            if (progressBar) {
+              const width = progressBar.getAttribute("data-width");
+              setTimeout(() => {
+                progressBar.style.width = width + "%";
+              }, 300);
+            }
+          }
+        });
+      }, observerOptions);
+
+      document.querySelectorAll(".skill-card").forEach((card) => {
+        skillObserver.observe(card);
+      });
+
+      // Header background change on scroll
+      window.addEventListener("scroll", () => {
+        const header = document.querySelector("header");
+        if (window.scrollY > 100) {
+          header.style.background = "rgba(20, 20, 20, 0.98)";
+        } else {
+          header.style.background = "rgba(20, 20, 20, 0.95)";
+        }
+      });
+
+      // Typing effect
+      const typingElement = document.querySelector(".typing");
+      const text = "Senior Data Engineer | Data Lakehouse & Databricks | AWS Azure GCP";
+      let index = 0;
+
+      function typeText() {
+        if (index < text.length) {
+          typingElement.textContent += text.charAt(index);
+          index++;
+          setTimeout(typeText, 100);
+        }
+      }
+
+      // Start typing effect after page load
+      window.addEventListener("load", () => {
+        typingElement.textContent = "";
+        setTimeout(typeText, 1000);
+      });
+
+      // Particle effect for banner
+      function createParticle() {
+        const particle = document.createElement("div");
+        particle.style.position = "absolute";
+        particle.style.width = "4px";
+        particle.style.height = "4px";
+        particle.style.background = "#00d4ff";
+        particle.style.borderRadius = "50%";
+        particle.style.opacity = "0.5";
+        particle.style.left = Math.random() * 100 + "%";
+        particle.style.top = "100%";
+        particle.style.pointerEvents = "none";
+
+        document.querySelector(".banner").appendChild(particle);
+
+        let position = 100;
+        const animation = setInterval(() => {
+          position -= 0.5;
+          particle.style.top = position + "%";
+
+          if (position < -10) {
+            clearInterval(animation);
+            particle.remove();
+          }
+        }, 16);
+      }
+
+      // Create particles periodically
+      setInterval(createParticle, 2000);
+
+      // Mobile menu toggle (for future enhancement)
+      const createMobileMenu = () => {
+        const nav = document.querySelector("nav");
+        const menuToggle = document.createElement("button");
+        menuToggle.innerHTML = "☰";
+        menuToggle.className = "mobile-menu-toggle";
+        menuToggle.style.display = "none";
+        menuToggle.style.background = "none";
+        menuToggle.style.border = "none";
+        menuToggle.style.color = "#00d4ff";
+        menuToggle.style.fontSize = "1.5rem";
+        menuToggle.style.cursor = "pointer";
+
+        nav.appendChild(menuToggle);
+
+        // Show/hide mobile menu on smaller screens
+        const checkScreenSize = () => {
+          if (window.innerWidth <= 768) {
+            menuToggle.style.display = "block";
+          } else {
+            menuToggle.style.display = "none";
+          }
+        };
+
+        window.addEventListener("resize", checkScreenSize);
+        checkScreenSize();
+      };
+
+      createMobileMenu();
+    </script>
+  </body>
+</html>
